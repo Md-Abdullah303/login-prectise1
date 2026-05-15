@@ -2,9 +2,7 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 
-const client = new MongoClient(
-  "mongodb+srv://loginPrectise:weXPLbhn9J8OPJFd@cluster0.cxnagzc.mongodb.net/?appName=Cluster0",
-);
+const client = new MongoClient(process.env.MONGODB_URL);
 const db = client.db("prectise1");
 
 export const auth = betterAuth({

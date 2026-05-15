@@ -9,10 +9,12 @@ import {
   Label,
   TextField,
 } from "@heroui/react";
+import { useRouter } from "next/navigation";
 import React from "react";
 import { toast } from "react-toastify";
 
 const RegisterForm = () => {
+  const router = useRouter();
   const onSubmit = async (e) => {
     e.preventDefault();
 
@@ -33,6 +35,8 @@ const RegisterForm = () => {
 
     if (data) {
       toast.success("Register is seccesfull");
+      router.push("/");
+      router.refresh("/");
     } else if (error) {
       toast.error(error?.message);
     }
